@@ -14,6 +14,10 @@
 
 <p><a href="https://agx.cool/"><img src="assets/readme/agx-mark.svg" height="28" align="absmiddle" alt="AGX logo"></a> <a href="https://agx.cool/"><b>AGX: Agent-native Gaming Platform for Learning</b></a></p>
 
+<p align="center">
+  <a href="https://trendshift.io/repositories/399204"><img src="https://trendshift.io/api/badge/trendshift/repositories/399204/daily" height="55" alt="Trendshift 全球日榜"/></a>
+</p>
+
 <!-- BEGIN SITE BADGES -->
 
 [![Node.js 20.10 or later](https://img.shields.io/badge/Node.js-20.10%2B-339933?style=flat&logo=nodedotjs&logoColor=white)][node-requirement] [![Python 3.10 or later](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat&logo=python&logoColor=white)][python-requirement] [![自动检查](https://img.shields.io/github/actions/workflow/status/HKUDS/Game-Anything/test.yml?style=flat&logo=githubactions&logoColor=white&label=CI)][ci-workflow] [![MIT 许可证](https://img.shields.io/badge/License-MIT-yellow?style=flat)][project-license] [![npm version](https://img.shields.io/npm/v/game-anything?style=flat&logo=npm&logoColor=white)](https://www.npmjs.com/package/game-anything)
@@ -82,6 +86,10 @@
 在[《央行十二月》][play-monetary]里，你来定利率。换到真实市场，降息后买入股票会怎样？把这个想法交给你的个人交易智能体 **[Vibe-Trading](https://github.com/HKUDS/Vibe-Trading)**，和它一起制定买卖规则、回测策略，再用模拟账户跟踪表现。
 
 ## 📰 近况
+
+- **2026-12-22** 🧠 **让 AI 更懂游戏设计。** 我们将 [38 个专业 Skills](integrations/skills) 整合为统一的技能库，并围绕核心玩法、操作手感、关卡设计、敌人行为、经济平衡和重玩性六大设计问题，加入了[可试玩的案例](integrations/skills/ga-game-design/SKILL.md#pick-one-question-from-play)。Agent 可以[在不同规则下重放同一组操作](integrations/skills/ga-game-design/references/tide-review.md)，对比结果，逐步打磨游戏体验。
+
+  **🧩 先设计，再按需复用。** 只有当 Agent 主动搜索特定素材时，才会看到相关推荐，让创意自由展开。探索 [6 个支持交互预览的可编辑组件](harness/reuse/examples/salvage/README.md)，以及用 20 个可复用代码素材搭建的 [7 组可玩关卡设计案例](harness/reuse/examples/valley/README.md)。[浏览 GameHub 素材库](https://agx.cool/#/gamehub/assets)
 
 - **2026-12-21** 🚀 **[Game-Anything v0.1.4](https://github.com/HKUDS/Game-Anything/releases/tag/v0.1.4) — 从一句话到一款可玩的游戏。** 我们围绕专业 Skills 和原生 MCP 工具，重构了整个游戏创作 Harness。说出你想象中的游戏，剩下的交给你的编程 Agent。
 
