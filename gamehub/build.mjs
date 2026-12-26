@@ -1,3 +1,5 @@
+import { discover, library } from './extensions.mjs';
+import { publishScenes } from './community-scenes.mjs';
 import {publishedAssets} from './published-assets.mjs';
 import { createHash } from 'node:crypto';
 import { copyFileSync, cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync,
@@ -275,15 +277,16 @@ async function build() {
   }
   copy(path.join(root, 'THIRD_PARTY_NOTICES.md'), path.join(site, 'THIRD_PARTY_NOTICES.md'));
   let browser;
+  const openBrowser = async () => browser ??= await chromium.launch({ headless: true, timeout: 30000,
+    args: ['--use-mock-keychain', '--enable-unsafe-swiftshader'] });
   try {
+    if (process.env.GA_AGX_ARCHIVES) await publishScenes(root, hub, openBrowser);
     for (const card of games) {
       const item = downloads.get(card.id);
       if (!item) continue;
       Object.assign(card, { buildDigest: item.buildDigest, version: item.manifest.version });
       const assets=publishedAssets(path.join(output,'game-origins',card.id),card.contributors);
       if(assets.length) card.assets=assets;
-      const openBrowser = async () => browser ??= await chromium.launch({ headless: true, timeout: 30000,
-        args: ['--use-mock-keychain', '--enable-unsafe-swiftshader'] });
       await writeDownloads(item, hub, card, openBrowser);
       if (process.env.GA_AGX_ARCHIVES) {
         card.engine = item.manifest.engine;
@@ -323,6 +326,7 @@ async function build() {
   writeReuseFeedback(path.join(hub, 'reuse'), feedback);
   for (const item of reuse.skipped) console.warn(`reuse ${item.kind} ${item.id ?? ''} skipped: ${item.reason}`);
   writeJson(path.join(hub, 'catalog.json'), catalog);
+  writeJson(path.join(hub, 'components.json'),discover(library()));
   writeJson(path.join(hub, 'catalog-fallback.json'), catalog);
   // Mods for games players already own, listed only when there is something to download: releases whose in-game
   // run passed, and previews marked as untested.
